@@ -1,6 +1,7 @@
 package versioncomparator
 
 import (
+	"fmt"
 	"strings"
 
 	"golang.org/x/mod/semver"
@@ -17,8 +18,8 @@ type VersionComparator interface {
 type Semver struct{}
 
 func (Semver) Sanitize(version string) string {
-	if strings.HasPrefix("v", version) {
-		return strings.ReplaceAll("v", "", version)
+	if !strings.HasPrefix(version, "v") {
+		return fmt.Sprintf("v%s", version)
 	}
 
 	return version
